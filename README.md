@@ -8,7 +8,7 @@ We are looking for contributors! We want clean examples for the examples section
 
 Found a bug or typo? Open an issue or make a Pull Request to fix it. All contributions are welcome, especially examples.
 
-See the [Starlight Docs](https://starlight.astro.build/getting-started/) for Markdown formatting and components.
+See the [Starlight Docs](https://starlight.astro.build/getting-started/) for Markdown formatting and components. Check out [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 
 ### Local Dev
 
