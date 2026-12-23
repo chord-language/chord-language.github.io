@@ -1,6 +1,4 @@
----
-title: The Chord Programming Language Specification
----
+# The Chord Programming Language Specification 
 Language version: `v0.1` (December 13th, 2026)
 
 ## Introduction 
@@ -334,19 +332,25 @@ Think of `harmonize` as a friend coming over to your house: you can hear them an
 ## Imports and Modules
 Chord files can import other Chord files to organize code into modules. Identifier visibility controls what an importing file can access.
 
-### Import
-Imports support two forms in `v0.1`:
+### Import Forms
+Imports support three main forms in `v0.1`:
 1. Standard library modules baked into the Chord binary, such as `import "math";`.
 2. Local Chord source files by path, such as `import "./utils.chr";`.
+3. Third-party packages installed via `tabs`, such as `import "terminal_utils";`.
 
-External third-party packages are not supported in `v0.1`. Circular imports are a compile-time error.
+Additionally, you can import specific symbols directly without a namespace prefix using named imports, or re-export them from a library entry point using `audible import`:
 
-Importing a module exposes its `audible` declarations (subject to `const` immutability, so reading `math.PI` is allowed, while reassigning it is not).
+You can also use the `as` keyword to alias your imports
 
 ```chord
-import "math";
-import "./utils.chr";
+import { sin, PI } from "math";
+import { Player } from "./player.chr";
+
+// Re-exported publicly from a package's entry file:
+audible import { red, green } from "./colors.chr";
 ```
+Bare stdlib names like `"math"` **always** resolve to the standard library and cannot be shadowed. Circular imports are compile-time errors.
+
 ## Value Semantics
 Chord uses value semantics without a tracing garbage collector. Assigning a variable or passing a value to a function behaves like a copy rather than aliasing mutable storage; under the hood, arrays and slices use deterministic automatic reference counting with Copy-on-Write (COW) so read-only copies stay O(1) and reference cycles remain impossible.
 
@@ -399,3 +403,12 @@ The chord CLI contains the following commands.
 - `chord check <filename>`: Checks a `.chr` file against the compiler, without running it.
 
 The chord CLI in `v0.1` is an interpreter, so for now, you can't compile binaries.
+
+The tabs package manager contains the following commands 
+- `tabs init` Creates `tabs.json` for a chord project
+- `tabs add <user/repo[@ref]> [--as n]` Install a package into .tabs 
+- `tabs install` Updates all **unpinned** dependencies 
+- `tabs remove <name>` Remove a package from `.tabs/` and manifests
+- `tabs list` Lists all installed packages 
+
+The `tabs` CLI can install specific tags, or the latest commit. Installing a tag **pins** it to that tag, Updating to a new tag or commit will require using `tabs add` again. If no tag or commit is provided, tabs will install the latest, and will mark it as unpinned. 
