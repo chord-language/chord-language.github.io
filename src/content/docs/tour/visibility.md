@@ -89,27 +89,41 @@ func secret() int {
 
 ## Imports
 
-Chord supports 2 types of imports in the `v0.1` specification, with imports from the `tabs` (tablature) package manager planned for `v0.2`:
-1. Standard Library modules baked into the `chord` binary (`import "math";`)
-2. Local `.chr` files with a **relative** path (`import "./helpers.chr";`)
+Chord supports 3 types of imports in the `v0.1` specification:
+1. **Standard Library modules** baked into the Chord binary (`import "math";`)
+2. **Local `.chr` files** with a relative path (`import "./helpers.chr";`)
+3. **Third-party packages** installed via `tabs` (`import "terminal_utils";`)
 
-Bare names like `"math"` **always** resolve to the stdlib, never a local `math.chr`.
+Bare names like `"math"` **always** resolve to the stdlib, never a local `math.chr`. Circular imports are compile-time errors and are not allowed.
 
-You can use optional `as` aliasing to resolve name collisions, for example:
+### Module Imports & Aliasing
+By default, importing a module binds it to its base name. You can use optional `as` aliasing to resolve name collisions:
 
 ```chord
 import "./helpers.chr" as h;
-```
-
-Circular imports are compile-time errors and are not allowed, unlike some other languages.
-
-Below is an example of imports in action, using `helpers.chr` from above:
-
-```chord title="main.chr"
-import "math";
-import "./helpers.chr" as h;
 
 func main() {
-	println(math.sin(math.PI / 2.0), h.double(4));
+	println(h.double(4));
 }
+```
+
+### Named Imports
+If you want to import specific `audible` symbols directly without typing the module prefix every time, use named import brackets:
+
+```chord
+import { sin, PI } from "math";
+import { Player } from "./player.chr";
+
+func main() {
+	Player p = Player { name: "Hero" };
+	println(p.name, sin(PI / 2.0));
+}
+```
+
+### Re-Exports (`audible import`)
+When building multi-file packages for `tabs`, importing a file keeps its members private to the current module by default. To make an imported symbol public to users of your package, prefix the import with `audible`:
+
+```chord title="lib.chr"
+audible import { red, green } from "./consts/colors.chr";
+audible import { Player } from "./ui/player.chr";
 ```

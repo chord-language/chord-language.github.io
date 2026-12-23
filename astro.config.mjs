@@ -15,7 +15,6 @@ export default defineConfig({
 			logo: {
 				src: './src/assets/logo.png',
 			},
-			favicon: '/favicon.png',
 			customCss: ['./src/styles/custom.css'],
 			social: [
 				{
@@ -53,9 +52,13 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'stdlib' } }],
 				},
 				{
-					label: 'Examples',
-					items: [{ autogenerate: { directory: 'examples' } }],
+					label: 'Packages (tabs)',
+					items: [{ autogenerate: { directory: 'packages' } }],
 				},
+				//{
+					//label: 'Examples',
+					//items: [{ autogenerate: { directory: 'examples' } }],
+				//},
 				{
 					label: 'Reference',
 					items: [{ autogenerate: { directory: 'reference' } }],
