@@ -1,3 +1,6 @@
+---
+title: The Chord Programming Language Specification
+---
 # The Chord Programming Language Specification 
 Language version: `v0.1` (December 13th, 2026)
 
